@@ -1,0 +1,158 @@
+(function (root) {
+  "use strict";
+
+  var app = root.MISApp || (root.MISApp = {});
+  app.data = app.data || {};
+
+  app.data.STRINGS = {
+    app: {
+      title: "ملخص نظم المعلومات",
+      brandShort: "MIS",
+      skipLink: "الانتقال للمحتوى",
+      footerNote: "مرجع دراسي تفاعلي لمقرر نظم المعلومات",
+      storageFallback: "الحفظ المحلي معطل؛ تُحفظ التغييرات لهذه الجلسة فقط.",
+      errorTitle: "تعذّر عرض القسم",
+      errorBody: "حدث خطأ غير متوقع أثناء تجهيز المحتوى.",
+      errorRetry: "إعادة المحاولة",
+      pendingTitle: "قسم قيد الإعداد",
+      pendingBody: "لم تكتمل ملفات هذه الوحدة بعد."
+    },
+    nav: {
+      label: "التنقل الرئيسي",
+      lecture1: "المحاضرة الأولى",
+      lecture2: "المحاضرة الثانية",
+      lecture3: "المحاضرة الثالثة",
+      exams: "الاختبارات",
+      search: "بحث سريع",
+      themeDark: "الوضع الداكن",
+      themeLight: "الوضع الفاتح",
+      menu: "الفهرس",
+      close: "إغلاق"
+    },
+    lectures: {
+      "lecture-1": { short: "MIS", title: "نظم المعلومات الإدارية", pages: "16 صفحة" },
+      "lecture-2": { short: "ERD", title: "مخطط الكيانات والعلاقات", pages: "13 صفحة" },
+      "lecture-3": { short: "Access", title: "Microsoft Access 2010", pages: "19 صفحة" }
+    },
+    toc: {
+      title: "موضوعات المحاضرة",
+      collapse: "إخفاء الفهرس",
+      expand: "إظهار الفهرس",
+      progress: "نسبة الإنجاز",
+      reviewed: "تمت المراجعة",
+      markReviewed: "تحديد كمُراجع",
+      unmarkReviewed: "إلغاء المراجعة",
+      prevTopic: "الموضوع السابق",
+      nextTopic: "الموضوع التالي",
+      goExam: "اختبر فهمك"
+    },
+    blocks: {
+      definition: "تعريف",
+      compareTitle: "الفرق بين",
+      important: "معلومة مهمة",
+      examTip: "نقطة امتحان",
+      sourceNote: "ملاحظة مصدرية",
+      example: "مثال توضيحي",
+      warning: "انتبه",
+      recallTitle: "استرجاع سريع",
+      showAnswer: "إظهار الحل",
+      hideAnswer: "إخفاء الحل",
+      stepRole: "الوظيفة",
+      stepGoal: "الهدف",
+      stepAccess: "طريقة الوصول",
+      stepList: "الخطوات",
+      stepResult: "النتيجة المتوقعة",
+      tableHint: "مرّر الجدول أفقياً عند الحاجة"
+    },
+    erd: {
+      title: "مخطط PCC التفاعلي",
+      zoomIn: "تكبير",
+      zoomOut: "تصغير",
+      reset: "ملاءمة",
+      fullscreen: "ملء الشاشة",
+      exitFullscreen: "إغلاق العرض",
+      modeP12: "رسم ص12",
+      modeP10: "مقارنة ص10",
+      wheelHint: "Ctrl + العجلة للتكبير",
+      legendTitle: "دليل الرموز",
+      inspectorTitle: "تفاصيل العنصر",
+      inspectorEmpty: "انقر أي كيان أو علاقة أو صفة لعرض شرحها.",
+      entity: "كيان",
+      weakEntity: "كيان ضعيف",
+      relationship: "علاقة",
+      attribute: "صفة بسيطة",
+      primaryKey: "مفتاح أساسي",
+      multivalued: "متعددة القيم",
+      derived: "صفة مشتقة",
+      totalPart: "اشتراك كلي",
+      partialPart: "اشتراك جزئي",
+      discrepancy: "تباين مصدري",
+      cardinality: "نوع العلاقة",
+      participation: "قيد المشاركة"
+    },
+    quiz: {
+      title: "بنك الاختبارات",
+      tabQuiz: "اختبار تفاعلي",
+      tabCards: "بطاقات المراجعة",
+      lectureFilter: "المحاضرة",
+      diffFilter: "المستوى",
+      typeFilter: "نوع السؤال",
+      all: "الكل",
+      diffEasy: "سهل",
+      diffMedium: "متوسط",
+      diffHard: "متقدم",
+      typeMcq: "اختيار متعدد",
+      typeTf: "صح أو خطأ",
+      typeClassic: "كلاسيكي",
+      typeApplied: "تطبيقي",
+      start: "ابدأ الاختبار",
+      retry: "إعادة الاختبار",
+      check: "تحقق",
+      next: "السؤال التالي",
+      prev: "السؤال السابق",
+      finish: "عرض النتيجة",
+      showSolution: "إظهار الحل",
+      hideSolution: "إخفاء الحل",
+      correct: "إجابة صحيحة",
+      wrong: "إجابة خاطئة",
+      trueLabel: "صح",
+      falseLabel: "خطأ",
+      explanation: "التوضيح",
+      modelAnswer: "الإجابة النموذجية",
+      scoreTitle: "نتيجة الاختبار",
+      wrongReview: "مراجعة الأخطاء",
+      noWrong: "أجبت جميع الأسئلة بشكل صحيح.",
+      emptyState: "لا توجد أسئلة مطابقة للتصفية.",
+      classicNote: "أسئلة مقالية: حاول الإجابة شفهياً ثم اعرض النموذج.",
+      questionCount: "عدد الأسئلة",
+      answeredOf: "تمت الإجابة",
+      historyTitle: "آخر المحاولات"
+    },
+    cards: {
+      title: "بطاقات التكرار المتباعد",
+      flip: "اقلب البطاقة",
+      again: "أعد قريباً",
+      good: "تذكّرتها",
+      easy: "أتقنتها",
+      dueNow: "مستحقة الآن",
+      allDone: "أتممت البطاقات المستحقة.",
+      boxLabel: "صندوق",
+      showAll: "عرض الكل",
+      resetCards: "تصفير التقدم",
+      answerLabel: "الإجابة",
+      questionLabel: "السؤال",
+      remaining: "المتبقية"
+    },
+    search: {
+      title: "بحث سريع",
+      placeholder: "ابحث عن مفهوم أو مصطلح",
+      emptyPrompt: "اكتب كلمة للبحث في المحاضرات الثلاث.",
+      noResults: "لا توجد نتائج مطابقة.",
+      resultCount: "النتائج",
+      shortcutHint: "Ctrl + K"
+    },
+    shortcuts: {
+      hint: "اختصارات: 1-4 للتنقل · D للسمة · / للبحث"
+    }
+  };
+})(typeof window !== "undefined" ? window : globalThis);
